@@ -1,0 +1,21 @@
+-- Query: Q_Orders_With_Promo
+-- Purpose: Identify orders associated with promotions and display
+-- customer information, promotion details, and recorded discounts.
+-- SQL dialect: Microsoft Access SQL
+
+SELECT
+    CUSTOMER_ORDER.ORDER_ID,
+    CUSTOMER_ORDER.ORDER_DATE,
+    CUSTOMER.CUSTOMER_FIRST_NAME,
+    CUSTOMER.CUSTOMER_LAST_NAME,
+    PROMOTION.PROMO_CODE,
+    PROMOTION.PROMO_DESC,
+    CUSTOMER_ORDER.ORDER_DISCOUNT_AMT
+FROM
+    (
+        CUSTOMER_ORDER
+        INNER JOIN PROMOTION ON CUSTOMER_ORDER.PROMO_ID = PROMOTION.PROMO_ID
+    )
+    INNER JOIN CUSTOMER ON CUSTOMER_ORDER.CUSTOMER_ID = CUSTOMER.CUSTOMER_ID
+ORDER BY
+    CUSTOMER_ORDER.ORDER_ID;

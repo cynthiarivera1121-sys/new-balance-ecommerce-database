@@ -1,0 +1,16 @@
+-- Purpose: Identify orders with no recorded delivery date.
+-- Includes orders that do not yet have a shipment record.
+-- SQL dialect: Microsoft Access SQL
+
+SELECT
+    CUSTOMER_ORDER.ORDER_ID,
+    CUSTOMER_ORDER.ORDER_DATE,
+    CUSTOMER_ORDER.ORDER_STATUS,
+    SHIPMENT.SHIP_STATUS,
+    SHIPMENT.SHIP_DATE,
+    SHIPMENT.SHIP_DELIVERED_DATE
+FROM
+    CUSTOMER_ORDER
+    LEFT JOIN SHIPMENT ON CUSTOMER_ORDER.ORDER_ID = SHIPMENT.ORDER_ID
+WHERE
+    SHIPMENT.SHIP_DELIVERED_DATE IS NULL;
